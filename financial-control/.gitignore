@@ -1,0 +1,10 @@
+.streamlit/secrets.toml
+.env
+*.csv
+*.xlsx
+*.xls
+*.ofx
+dados/
+__pycache__/
+*.pyc
+.venv/
