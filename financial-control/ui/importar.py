@@ -1,6 +1,6 @@
 import streamlit as st
 
-from core.formatacao import brl, data_br
+from core.formatacao import data_br, linha_para_tela
 from core.servico_importacao import FONTES, confirmar, preparar
 from core.supabase_api import ErroApi
 
@@ -73,13 +73,10 @@ def _mostrar_preparo(api, preparo, contas, indice: int, fonte: str) -> None:
 
     if previa.novas:
         with st.expander("Ver prévia das linhas que serão importadas", expanded=True):
-            st.dataframe([{
-                "Data": data_br(l.dados["data"]),
-                "Histórico": l.dados["historico"],
-                "Descrição": l.dados["descricao"],
-                "Valor": brl(l.dados["valor"]),
-                "Saldo": brl(l.dados["saldo"]),
-            } for l in previa.novas], hide_index=True)
+            limite = 1000
+            st.dataframe([linha_para_tela(l.dados) for l in previa.novas[:limite]], hide_index=True)
+            if len(previa.novas) > limite:
+                st.caption(f"Mostrando as {limite} primeiras linhas de {len(previa.novas)}. Todas serão importadas.")
     else:
         st.info("Todas as linhas deste arquivo já estão no sistema. Nada a importar.")
         return
