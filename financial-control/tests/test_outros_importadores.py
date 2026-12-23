@@ -162,3 +162,15 @@ class TestBrendiExtrato(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPreviaNaTela(unittest.TestCase):
+    def test_todas_as_fontes_tem_linha_formatavel(self):
+        from core.formatacao import linha_para_tela
+        for leitor, arq in [(ler_brendi_extrato, EXTRATO_BRENDI), (ler_brendi_pedidos, BRENDI)]:
+            linha = linha_para_tela(leitor(arq).linhas[0].dados)
+            self.assertTrue(linha)
+        extrato = linha_para_tela(ler_brendi_extrato(EXTRATO_BRENDI).linhas[0].dados)
+        self.assertEqual(extrato["Data hora"], "13/12/2026 05:34")
+        self.assertEqual(extrato["Valor liquido"], "R$ 509,62")
+        self.assertNotIn("Ocorrencia", extrato)
