@@ -22,8 +22,10 @@ def pagina_importar(api, perfil) -> None:
     rotulos = {k: v["rotulo"] for k, v in FONTES.items()}
     fonte = st.selectbox("Origem do arquivo", list(rotulos), format_func=rotulos.get)
     versao = st.session_state.get("_versao_upload", 0)
+    extensoes = [e.lstrip(".") for e in FONTES[fonte]["extensoes"]]
     arquivos = st.file_uploader(
-        "Selecione um ou mais arquivos CSV", type=["csv"], accept_multiple_files=True,
+        "Selecione um ou mais arquivos (" + ", ".join(e.upper() for e in extensoes) + ")",
+        type=extensoes, accept_multiple_files=True,
         key=f"upload_{fonte}_{versao}",
     )
     if not arquivos:

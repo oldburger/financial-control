@@ -161,6 +161,7 @@ class TestFluxoDeImportacao(unittest.TestCase):
 
     def test_recusa_formato_vazio_e_grande(self):
         self.assertIn("CSV", preparar(self.api, "extrato_banco", "a.xlsx", CSV, set()).erro)
+        self.assertIn("XLSX", preparar(self.api, "mercado_pago", "a.csv", CSV, set()).erro)
         self.assertIn("vazio", preparar(self.api, "extrato_banco", "a.csv", b"", set()).erro)
         self.assertIn("10 MB", preparar(self.api, "extrato_banco", "a.csv", b"x" * (10 * 1024 * 1024 + 1), set()).erro)
 
@@ -206,7 +207,7 @@ class TestFormatacao(unittest.TestCase):
         self.assertEqual(data_br("2026-11-01"), "01/11/2026")
 
     def test_fontes_cadastradas(self):
-        self.assertEqual(set(FONTES), {"extrato_banco", "extrato_conta_passagem"})
+        self.assertEqual(set(FONTES), {"extrato_banco", "extrato_conta_passagem", "brendi_pedidos", "ifood_pedidos", "food99_pedidos", "mercado_pago", "brendi_extrato"})
 
 
 if __name__ == "__main__":
